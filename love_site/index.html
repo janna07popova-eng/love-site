@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Наш маленький мир</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #ffeef4;
+}
+
+/* Экран вопроса */
+#love-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #ffb6c9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+}
+#love-screen h1 { color: white; font-size: 32px; margin-bottom: 20px; }
+#love-screen button { margin: 10px; padding: 10px 20px; font-size: 20px; border: none; background: white; color: #b4004e; border-radius: 10px; cursor: pointer; }
+
+/* Кнопка «Нет» убегает */
+#no-btn { position: relative; transition: 0.2s; }
+
+header { background: #ffb6c9; padding: 15px; text-align: center; font-size: 28px; color: white; font-weight: 600; }
+nav { background: #ffcddd; padding: 10px; text-align: center; font-size: 24px; }
+nav a { margin: 0 10px; text-decoration: none; color: #b4004e; font-weight: 600; cursor: pointer; }
+
+/* Страницы */
+.page { display: none; padding: 20px; animation: fade 0.5s; }
+@keyframes fade { from {opacity: 0;} to {opacity: 1;} }
+.active { display: block; }
+
+footer { margin-top: 40px; padding: 20px; background: #ffb6c9; text-align: center; color: white; font-size: 18px; font-weight: 600; }
+
+/* Карусель */
+.carousel { width: 90%; max-width: 400px; margin: 20px auto; position: relative; }
+.carousel img { width: 100%; border-radius: 15px; box-shadow: 0 0 15px #ff9fbd; }
+.btn { position: absolute; top: 50%; transform: translateY(-50%); background: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 50%; font-size: 18px; }
+.left { left: -15px; }
+.right { right: -15px; }
+
+/* Контакты */
+input, textarea, select {
+    width: 90%; max-width: 400px; display: block; margin: 10px auto; padding: 10px; border-radius: 8px; border: 1px solid #ffa9c4; font-size: 16px; font-family: 'Poppins', sans-serif;
+}
+button.send { padding: 10px 20px; background: #ff9dbd; color: white; border: none; font-size: 16px; border-radius: 8px; cursor: pointer; margin: 10px auto; display: block; }
+
+/* Совместимость */
+#compat h2 { font-weight: 600; font-size: 28px; color: #b4004e; margin-bottom: 15px; }
+#matrix-result {
+    width: 90%; max-width: 600px; margin: 15px auto; padding: 20px; border-radius: 12px; background: #ffcee0; box-shadow: 0 0 15px #ff9fbd; font-size: 16px; display: none; text-align: left;
+}
+
+/* Любимые вещи */
+.loves-container { display: flex; flex-direction: column; max-width: 600px; margin: 0 auto; }
+.loves-box { background: #ffcee0; padding: 20px; border-radius: 12px; margin: 10px 0; box-shadow: 0 0 15px #ff9fbd; }
+.loves-box h3 { color: #b4004e; margin-bottom: 10px; font-weight: 600; }
+.loves-box ul { margin: 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Экран вопроса -->
+<div id="love-screen">
+    <h1>А ты меня любишь? 💗</h1>
+    <button onclick="enterSite()">Да</button>
+    <button id="no-btn" onmouseover="moveNo()">Нет</button>
+</div>
+
+<header>Наш маленький мир 💗</header>
+
+<nav>
+    <a onclick="openPage('home')">🏠</a>
+    <a onclick="openPage('us')">💑</a>
+    <a onclick="openPage('remember')">✨</a>
+    <a onclick="openPage('compat')">💍</a>
+    <a onclick="openPage('love')">❤️</a>
+    <a onclick="openPage('contact')">💌</a>
+</nav>
+
+<!-- Главная -->
+<div id="home" class="page active">
+    <h2>Мой мир, моя любовь 💘</h2>
+    <p>Этот сайт создан для того, чтобы хранить наши воспоминания и моменты, которые я хочу помнить всегда.</p>
+</div>
+
+<!-- Мы – 11 фото -->
+<div id="us" class="page">
+    <h2>Мы 💞</h2>
+    <div class="carousel">
+        <button class="btn left" onclick="prev('us')">&#9664;</button>
+        <img id="img-us" src="images/us1.jpg">
+        <button class="btn right" onclick="next('us')">&#9654;</button>
+    </div>
+</div>
+
+<!-- А помнишь? – 8 фото -->
+<div id="remember" class="page">
+    <h2>А помнишь? ✨</h2>
+    <div class="carousel">
+        <button class="btn left" onclick="prev('remember')">&#9664;</button>
+        <img id="img-remember" src="images/mem1.jpg">
+        <button class="btn right" onclick="next('remember')">&#9654;</button>
+    </div>
+</div>
+
+<!-- Совместимость -->
+<div id="compat" class="page">
+    <h2>Наша совместимость 💍</h2>
+    <img src="images/matrix.jpg" style="width:90%;max-width:400px;border-radius:15px;box-shadow:0 0 15px #ff9fbd;">
+    <select id="matrix-select" onchange="showMatrix()">
+        <option value="">Выберите аспект совместимости</option>
+        <option value="purpose">Зачем встретились 💞</option>
+        <option value="manifest">Как проявляется пара 🌟</option>
+        <option value="happy">Для счастливых отношений ❤️</option>
+        <option value="comfort">Зона комфорта пары 🏡</option>
+        <option value="tasks">Задачи пары 🎯</option>
+        <option value="spheres">Совместимые сферы 🌈</option>
+        <option value="difficulties">Возможные трудности ⚡</option>
+    </select>
+    <div id="matrix-result"></div>
+</div>
+
+<!-- Любимые вещи -->
+<div id="love" class="page">
+    <h2>Что мы любим ❤️</h2>
+    <div class="loves-container">
+        <div class="loves-box">
+            <h3>Что люблю я 💖</h3>
+            <ul>
+                <li>Вкусно кушать</li>
+                <li>Кусаться</li>
+                <li>Целоваться</li>
+                <li>Обниматься</li>
+                <li>Цветочки (любые, если они от любимого, но только не хризантемы)</li>
+                <li>Когда целуют попи (НЕ КУСАЮТ!)</li>
+                <li>Любимого ☺️</li>
+            </ul>
+        </div>
+        <div class="loves-box">
+            <h3>Что любит любимый 💕</h3>
+            <ul>
+                <li>Меня</li>
+                <li>Сисю</li>
+                <li>Пиво</li>
+                <li>Машины</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Контакты -->
+<div id="contact" class="page">
+    <h2>Связаться со мной 💌</h2>
+    <form action="https://formspree.io/f/meepvrko" method="POST">
+        <input type="text" name="name" placeholder="Имя" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="message" rows="5" placeholder="Сообщение" required></textarea>
+        <button type="submit" class="send">Отправить</button>
+    </form>
+</div>
+
+
+<footer>Спасибо, что ты есть 💝</footer>
+
+<script>
+// Экран вопроса
+function enterSite() {
+    document.getElementById("love-screen").style.display = "none";
+}
+
+// Кнопка «Нет» убегает
+function moveNo() {
+    let btn = document.getElementById("no-btn");
+    let x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    let y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+// Навигация
+function openPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+// Карусели
+let photos = { us: 11, remember: 8 };
+let index = { us: 1, remember: 1 };
+function next(block) {
+    index[block]++;
+    if (index[block] > photos[block]) index[block] = 1;
+    document.getElementById("img-" + block).src =
+        "images/" + (block === "us" ? "us" : "mem") + index[block] + ".jpg";
+}
+function prev(block) {
+    index[block]--;
+    if (index[block] < 1) index[block] = photos[block];
+    document.getElementById("img-" + block).src =
+        "images/" + (block === "us" ? "us" : "mem") + index[block] + ".jpg";
+}
+
+// Разбор матрицы совместимости
+let matrix = {
+    purpose: "Вы встретились для глубокого эмоционального и духовного роста. Ваша связь предназначена для того, чтобы каждый из вас учился видеть и ценить настоящие чувства, развивать заботу и поддержку. Эти отношения помогают раскрывать эмоции, учат терпению и умению слушать друг друга. Встреча приносит уроки о доверии, внимании и гармонии.",
+    manifest: "Вы чувствуете друг друга без слов. Отношения проявляются в заботе о мелочах: внимание к настроению, маленькие жесты, совместные привычки. Ваши эмоции часто синхронизированы, что создаёт атмосферу полного понимания. Пара проявляется через мягкость, нежность и умение создавать уют вместе.",
+    happy: "Чтобы отношения были счастливыми, важно: говорить друг другу о чувствах открыто, сохранять честность и доверие, уважать личное пространство, ценить совместные радости и уют. Счастливая пара чувствует эмоциональную гармонию, когда оба могут быть собой и вместе строить будущее.",
+    comfort: "Ваша зона комфорта — это уют дома, совместные ритуалы, разговоры и мелочи, которые создают ощущение безопасности. Важно не замыкаться только в этом пространстве, а гармонично сочетать внутренний комфорт с активной жизнью.",
+    tasks: "Главная задача пары — научиться выражать эмоции без страха, поддерживать личностный рост друг друга и развивать доверие. Пара учится быть одновременно близкой и самостоятельной, создавая безопасное пространство для любви и развития.",
+    spheres: "Вы идеально подходите друг другу в сферах: эмоциональная связь и чувственность, творчество и духовные интересы, домашний уют и совместные радости, совместное планирование будущего. Эти сферы создают прочную основу для гармонии и счастья.",
+    difficulties: "Возможные трудности: чрезмерная чувствительность и эмоциональная зависимость, ревность или страх потери, замкнутость и уход в себя. Важно обсуждать проблемы открыто, сохранять доверие и терпимость, чтобы трудности становились уроками, а не препятствиями."
+};
+
+function showMatrix() {
+    let sel = document.getElementById("matrix-select").value;
+    let res = document.getElementById("matrix-result");
+    if(sel) { res.style.display="block"; res.innerHTML = matrix[sel]; }
+    else res.style.display="none";
+}
+</script>
+
+</body>
+</html>
